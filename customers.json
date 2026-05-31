@@ -1,0 +1,602 @@
+{
+  "CUST-001": {
+    "name": "Customer 1",
+    "tier": "Bronze",
+    "country": "UAE",
+    "industry": "Retail"
+  },
+  "CUST-002": {
+    "name": "Customer 2",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Technology"
+  },
+  "CUST-003": {
+    "name": "Customer 3",
+    "tier": "Gold",
+    "country": "UAE",
+    "industry": "Government"
+  },
+  "CUST-004": {
+    "name": "Customer 4",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Retail"
+  },
+  "CUST-005": {
+    "name": "Customer 5",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Technology"
+  },
+  "CUST-006": {
+    "name": "Customer 6",
+    "tier": "Bronze",
+    "country": "Qatar",
+    "industry": "Finance"
+  },
+  "CUST-007": {
+    "name": "Customer 7",
+    "tier": "Bronze",
+    "country": "Kuwait",
+    "industry": "Finance"
+  },
+  "CUST-008": {
+    "name": "Customer 8",
+    "tier": "Silver",
+    "country": "UAE",
+    "industry": "Technology"
+  },
+  "CUST-009": {
+    "name": "Customer 9",
+    "tier": "Silver",
+    "country": "KSA",
+    "industry": "Healthcare"
+  },
+  "CUST-010": {
+    "name": "Customer 10",
+    "tier": "Silver",
+    "country": "KSA",
+    "industry": "Retail"
+  },
+  "CUST-011": {
+    "name": "Customer 11",
+    "tier": "Bronze",
+    "country": "KSA",
+    "industry": "Technology"
+  },
+  "CUST-012": {
+    "name": "Customer 12",
+    "tier": "Silver",
+    "country": "Egypt",
+    "industry": "Healthcare"
+  },
+  "CUST-013": {
+    "name": "Customer 13",
+    "tier": "Silver",
+    "country": "Kuwait",
+    "industry": "Healthcare"
+  },
+  "CUST-014": {
+    "name": "Customer 14",
+    "tier": "Bronze",
+    "country": "UAE",
+    "industry": "Technology"
+  },
+  "CUST-015": {
+    "name": "Customer 15",
+    "tier": "Bronze",
+    "country": "KSA",
+    "industry": "Finance"
+  },
+  "CUST-016": {
+    "name": "Customer 16",
+    "tier": "Gold",
+    "country": "KSA",
+    "industry": "Finance"
+  },
+  "CUST-017": {
+    "name": "Customer 17",
+    "tier": "Silver",
+    "country": "UAE",
+    "industry": "Finance"
+  },
+  "CUST-018": {
+    "name": "Customer 18",
+    "tier": "Gold",
+    "country": "Qatar",
+    "industry": "Technology"
+  },
+  "CUST-019": {
+    "name": "Customer 19",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Government"
+  },
+  "CUST-020": {
+    "name": "Customer 20",
+    "tier": "Silver",
+    "country": "KSA",
+    "industry": "Technology"
+  },
+  "CUST-021": {
+    "name": "Customer 21",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Finance"
+  },
+  "CUST-022": {
+    "name": "Customer 22",
+    "tier": "Bronze",
+    "country": "KSA",
+    "industry": "Technology"
+  },
+  "CUST-023": {
+    "name": "Customer 23",
+    "tier": "Bronze",
+    "country": "UAE",
+    "industry": "Technology"
+  },
+  "CUST-024": {
+    "name": "Customer 24",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Technology"
+  },
+  "CUST-025": {
+    "name": "Customer 25",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Government"
+  },
+  "CUST-026": {
+    "name": "Customer 26",
+    "tier": "Bronze",
+    "country": "KSA",
+    "industry": "Retail"
+  },
+  "CUST-027": {
+    "name": "Customer 27",
+    "tier": "Bronze",
+    "country": "Kuwait",
+    "industry": "Technology"
+  },
+  "CUST-028": {
+    "name": "Customer 28",
+    "tier": "Bronze",
+    "country": "UAE",
+    "industry": "Government"
+  },
+  "CUST-029": {
+    "name": "Customer 29",
+    "tier": "Bronze",
+    "country": "UAE",
+    "industry": "Healthcare"
+  },
+  "CUST-030": {
+    "name": "Customer 30",
+    "tier": "Gold",
+    "country": "UAE",
+    "industry": "Government"
+  },
+  "CUST-031": {
+    "name": "Customer 31",
+    "tier": "Gold",
+    "country": "KSA",
+    "industry": "Technology"
+  },
+  "CUST-032": {
+    "name": "Customer 32",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Healthcare"
+  },
+  "CUST-033": {
+    "name": "Customer 33",
+    "tier": "Gold",
+    "country": "UAE",
+    "industry": "Finance"
+  },
+  "CUST-034": {
+    "name": "Customer 34",
+    "tier": "Bronze",
+    "country": "KSA",
+    "industry": "Retail"
+  },
+  "CUST-035": {
+    "name": "Customer 35",
+    "tier": "Gold",
+    "country": "Kuwait",
+    "industry": "Retail"
+  },
+  "CUST-036": {
+    "name": "Customer 36",
+    "tier": "Bronze",
+    "country": "UAE",
+    "industry": "Government"
+  },
+  "CUST-037": {
+    "name": "Customer 37",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Government"
+  },
+  "CUST-038": {
+    "name": "Customer 38",
+    "tier": "Bronze",
+    "country": "Kuwait",
+    "industry": "Government"
+  },
+  "CUST-039": {
+    "name": "Customer 39",
+    "tier": "Bronze",
+    "country": "Qatar",
+    "industry": "Healthcare"
+  },
+  "CUST-040": {
+    "name": "Customer 40",
+    "tier": "Silver",
+    "country": "Egypt",
+    "industry": "Retail"
+  },
+  "CUST-041": {
+    "name": "Customer 41",
+    "tier": "Silver",
+    "country": "Kuwait",
+    "industry": "Healthcare"
+  },
+  "CUST-042": {
+    "name": "Customer 42",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Healthcare"
+  },
+  "CUST-043": {
+    "name": "Customer 43",
+    "tier": "Silver",
+    "country": "KSA",
+    "industry": "Technology"
+  },
+  "CUST-044": {
+    "name": "Customer 44",
+    "tier": "Silver",
+    "country": "Kuwait",
+    "industry": "Finance"
+  },
+  "CUST-045": {
+    "name": "Customer 45",
+    "tier": "Bronze",
+    "country": "UAE",
+    "industry": "Retail"
+  },
+  "CUST-046": {
+    "name": "Customer 46",
+    "tier": "Bronze",
+    "country": "KSA",
+    "industry": "Finance"
+  },
+  "CUST-047": {
+    "name": "Customer 47",
+    "tier": "Bronze",
+    "country": "Qatar",
+    "industry": "Finance"
+  },
+  "CUST-048": {
+    "name": "Customer 48",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Government"
+  },
+  "CUST-049": {
+    "name": "Customer 49",
+    "tier": "Silver",
+    "country": "Kuwait",
+    "industry": "Government"
+  },
+  "CUST-050": {
+    "name": "Customer 50",
+    "tier": "Silver",
+    "country": "Kuwait",
+    "industry": "Technology"
+  },
+  "CUST-051": {
+    "name": "Customer 51",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Finance"
+  },
+  "CUST-052": {
+    "name": "Customer 52",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Government"
+  },
+  "CUST-053": {
+    "name": "Customer 53",
+    "tier": "Bronze",
+    "country": "Kuwait",
+    "industry": "Finance"
+  },
+  "CUST-054": {
+    "name": "Customer 54",
+    "tier": "Bronze",
+    "country": "KSA",
+    "industry": "Retail"
+  },
+  "CUST-055": {
+    "name": "Customer 55",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Healthcare"
+  },
+  "CUST-056": {
+    "name": "Customer 56",
+    "tier": "Silver",
+    "country": "Egypt",
+    "industry": "Technology"
+  },
+  "CUST-057": {
+    "name": "Customer 57",
+    "tier": "Silver",
+    "country": "Egypt",
+    "industry": "Finance"
+  },
+  "CUST-058": {
+    "name": "Customer 58",
+    "tier": "Silver",
+    "country": "Kuwait",
+    "industry": "Finance"
+  },
+  "CUST-059": {
+    "name": "Customer 59",
+    "tier": "Bronze",
+    "country": "UAE",
+    "industry": "Finance"
+  },
+  "CUST-060": {
+    "name": "Customer 60",
+    "tier": "Bronze",
+    "country": "Kuwait",
+    "industry": "Healthcare"
+  },
+  "CUST-061": {
+    "name": "Customer 61",
+    "tier": "Bronze",
+    "country": "KSA",
+    "industry": "Technology"
+  },
+  "CUST-062": {
+    "name": "Customer 62",
+    "tier": "Silver",
+    "country": "UAE",
+    "industry": "Healthcare"
+  },
+  "CUST-063": {
+    "name": "Customer 63",
+    "tier": "Bronze",
+    "country": "Qatar",
+    "industry": "Technology"
+  },
+  "CUST-064": {
+    "name": "Customer 64",
+    "tier": "Bronze",
+    "country": "Kuwait",
+    "industry": "Government"
+  },
+  "CUST-065": {
+    "name": "Customer 65",
+    "tier": "Bronze",
+    "country": "Qatar",
+    "industry": "Healthcare"
+  },
+  "CUST-066": {
+    "name": "Customer 66",
+    "tier": "Bronze",
+    "country": "KSA",
+    "industry": "Government"
+  },
+  "CUST-067": {
+    "name": "Customer 67",
+    "tier": "Bronze",
+    "country": "Kuwait",
+    "industry": "Retail"
+  },
+  "CUST-068": {
+    "name": "Customer 68",
+    "tier": "Bronze",
+    "country": "Kuwait",
+    "industry": "Retail"
+  },
+  "CUST-069": {
+    "name": "Customer 69",
+    "tier": "Gold",
+    "country": "UAE",
+    "industry": "Government"
+  },
+  "CUST-070": {
+    "name": "Customer 70",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Government"
+  },
+  "CUST-071": {
+    "name": "Customer 71",
+    "tier": "Bronze",
+    "country": "Qatar",
+    "industry": "Retail"
+  },
+  "CUST-072": {
+    "name": "Customer 72",
+    "tier": "Gold",
+    "country": "KSA",
+    "industry": "Technology"
+  },
+  "CUST-073": {
+    "name": "Customer 73",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Government"
+  },
+  "CUST-074": {
+    "name": "Customer 74",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Finance"
+  },
+  "CUST-075": {
+    "name": "Customer 75",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Technology"
+  },
+  "CUST-076": {
+    "name": "Customer 76",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Retail"
+  },
+  "CUST-077": {
+    "name": "Customer 77",
+    "tier": "Bronze",
+    "country": "Qatar",
+    "industry": "Healthcare"
+  },
+  "CUST-078": {
+    "name": "Customer 78",
+    "tier": "Bronze",
+    "country": "KSA",
+    "industry": "Healthcare"
+  },
+  "CUST-079": {
+    "name": "Customer 79",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Government"
+  },
+  "CUST-080": {
+    "name": "Customer 80",
+    "tier": "Silver",
+    "country": "Egypt",
+    "industry": "Retail"
+  },
+  "CUST-081": {
+    "name": "Customer 81",
+    "tier": "Bronze",
+    "country": "Qatar",
+    "industry": "Healthcare"
+  },
+  "CUST-082": {
+    "name": "Customer 82",
+    "tier": "Silver",
+    "country": "Kuwait",
+    "industry": "Government"
+  },
+  "CUST-083": {
+    "name": "Customer 83",
+    "tier": "Silver",
+    "country": "KSA",
+    "industry": "Technology"
+  },
+  "CUST-084": {
+    "name": "Customer 84",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Finance"
+  },
+  "CUST-085": {
+    "name": "Customer 85",
+    "tier": "Bronze",
+    "country": "Qatar",
+    "industry": "Government"
+  },
+  "CUST-086": {
+    "name": "Customer 86",
+    "tier": "Silver",
+    "country": "Egypt",
+    "industry": "Technology"
+  },
+  "CUST-087": {
+    "name": "Customer 87",
+    "tier": "Gold",
+    "country": "Qatar",
+    "industry": "Healthcare"
+  },
+  "CUST-088": {
+    "name": "Customer 88",
+    "tier": "Silver",
+    "country": "KSA",
+    "industry": "Government"
+  },
+  "CUST-089": {
+    "name": "Customer 89",
+    "tier": "Silver",
+    "country": "Kuwait",
+    "industry": "Healthcare"
+  },
+  "CUST-090": {
+    "name": "Customer 90",
+    "tier": "Bronze",
+    "country": "Egypt",
+    "industry": "Finance"
+  },
+  "CUST-091": {
+    "name": "Customer 91",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Healthcare"
+  },
+  "CUST-092": {
+    "name": "Customer 92",
+    "tier": "Silver",
+    "country": "Qatar",
+    "industry": "Retail"
+  },
+  "CUST-093": {
+    "name": "Customer 93",
+    "tier": "Silver",
+    "country": "UAE",
+    "industry": "Finance"
+  },
+  "CUST-094": {
+    "name": "Customer 94",
+    "tier": "Bronze",
+    "country": "UAE",
+    "industry": "Healthcare"
+  },
+  "CUST-095": {
+    "name": "Customer 95",
+    "tier": "Bronze",
+    "country": "Qatar",
+    "industry": "Finance"
+  },
+  "CUST-096": {
+    "name": "Customer 96",
+    "tier": "Silver",
+    "country": "KSA",
+    "industry": "Healthcare"
+  },
+  "CUST-097": {
+    "name": "Customer 97",
+    "tier": "Gold",
+    "country": "Qatar",
+    "industry": "Technology"
+  },
+  "CUST-098": {
+    "name": "Customer 98",
+    "tier": "Bronze",
+    "country": "UAE",
+    "industry": "Technology"
+  },
+  "CUST-099": {
+    "name": "Customer 99",
+    "tier": "Gold",
+    "country": "Egypt",
+    "industry": "Technology"
+  },
+  "CUST-100": {
+    "name": "Customer 100",
+    "tier": "Bronze",
+    "country": "Kuwait",
+    "industry": "Technology"
+  }
+}
