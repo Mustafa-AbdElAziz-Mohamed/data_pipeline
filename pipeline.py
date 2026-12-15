@@ -11,6 +11,7 @@ Pipeline : CSV Source + JSON Source → Clean → Merge → Validate → SQLite 
 # STEP 1: Imports
 # ─────────────────────────────────────────
 import os
+import sys
 import json
 import sqlite3
 import logging
@@ -115,41 +116,52 @@ log.info("\nTRANSFORM — Cleaning and enriching data...")
 
 raw_count = len(df_sales)
 
-# 4a. Handle missing values
-missing_prices   = df_sales['unit_price'].isna().sum()
-df_sales['unit_price'].fillna(df_sales['unit_price'].median(), inplace=True)
-log.info(f"  Missing unit_price filled with median: {missing_prices} rows")
+# 4a. Quarantine bad rows instead of silently filling/dropping them.
+# Rows with missing/non-numeric prices produce null revenue; invalid
+# quantities produce negative revenue; corrupt dates cannot be loaded.
+df_sales['unit_price'] = pd.to_numeric(df_sales['unit_price'], errors='coerce')
+df_sales['quantity'] = pd.to_numeric(df_sales['quantity'], errors='coerce')
+df_sales['date'] = pd.to_datetime(df_sales['date'], errors='coerce')
+df_sales['revenue'] = (df_sales['quantity'] * df_sales['unit_price'] *
+                       (1 - df_sales['discount_pct'] / 100)).round(2)
 
-# 4b. Remove invalid rows
-invalid_qty = (df_sales['quantity'] <= 0).sum()
-df_sales    = df_sales[df_sales['quantity'] > 0]
-log.info(f"  Invalid quantity rows removed: {invalid_qty}")
+def reject_reason(row):
+    reasons = []
+    if pd.isna(row['unit_price']) or pd.isna(row['revenue']):
+        reasons.append('null/non-numeric revenue (missing unit_price)')
+    if pd.notna(row['quantity']) and row['quantity'] <= 0:
+        reasons.append('invalid quantity (negative revenue)')
+    if pd.notna(row['revenue']) and row['revenue'] < 0:
+        reasons.append('negative revenue')
+    if pd.isna(row['date']):
+        reasons.append('corrupt date')
+    return '; '.join(reasons) if reasons else None
 
-# 4c. Fix dates — remove corrupt rows
-def safe_parse_date(d):
-    try:
-        return pd.to_datetime(d)
-    except:
-        return None
+df_sales['reject_reason'] = df_sales.apply(reject_reason, axis=1)
+pre_gate_count = len(df_sales)
+df_rejects = df_sales[df_sales['reject_reason'].notna()].copy()
+df_sales = df_sales[df_sales['reject_reason'].isna()].drop(columns=['reject_reason']).copy()
+reject_count = len(df_rejects)
+reject_rate = reject_count / pre_gate_count if pre_gate_count else 0
+MAX_REJECT_RATE = float(os.environ.get('MAX_REJECT_RATE', '0.05'))
+log.info(f"  Quarantined bad rows: {reject_count} ({reject_rate:.1%} of {pre_gate_count})")
+if reject_count:
+    df_rejects.to_csv('rejected_rows.csv', index=False)
+    log.info("  Rejected rows written → rejected_rows.csv")
+elif os.path.exists('rejected_rows.csv'):
+    os.remove('rejected_rows.csv')
 
-df_sales['date'] = df_sales['date'].apply(safe_parse_date)
-bad_dates = df_sales['date'].isna().sum()
-df_sales  = df_sales.dropna(subset=['date'])
-log.info(f"  Corrupt date rows removed: {bad_dates}")
-
-# 4d. Derive new columns
-df_sales['revenue']      = (df_sales['quantity'] * df_sales['unit_price'] *
-                             (1 - df_sales['discount_pct'] / 100)).round(2)
+# 4b. Derive new columns on clean rows only
 df_sales['month']        = df_sales['date'].dt.to_period('M').astype(str)
 df_sales['quarter']      = df_sales['date'].dt.quarter.apply(lambda q: f'Q{q}')
 df_sales['year']         = df_sales['date'].dt.year
 df_sales['is_discounted'] = (df_sales['discount_pct'] > 0).astype(int)
 
-# 4e. Merge with customer data
+# 4c. Merge with customer data
 df_merged = df_sales.merge(df_customers, on='customer_id', how='left')
 
 cleaned_count = len(df_merged)
-log.info(f"  Rows: {raw_count} raw → {cleaned_count} clean")
+log.info(f"  Rows: {raw_count} raw → {cleaned_count} clean + {reject_count} rejected")
 log.info(f"  New columns: revenue, month, quarter, year, is_discounted, tier, industry")
 log.info(f"  Total revenue: ${df_merged['revenue'].sum():,.0f}")
 
@@ -174,6 +186,9 @@ for check_name, result in checks.items():
         all_passed = False
 
 log.info(f"  Quality Gate: {'ALL PASSED' if all_passed else 'SOME FAILED'}")
+if not all_passed:
+    log.error("  Quality Gate FAILED on clean data — aborting before load.")
+    sys.exit(1)
 
 # ─────────────────────────────────────────
 # STEP 6: LOAD — Save to SQLite Database
@@ -189,6 +204,10 @@ conn = sqlite3.connect(DB_PATH)
 # Write main fact table
 df_merged.to_sql('sales_fact', conn, if_exists='replace', index=False)
 log.info(f"  Table 'sales_fact'     : {len(df_merged)} rows loaded")
+
+# Write quarantined rows (empty table with same schema when there are none)
+df_rejects.to_sql('sales_rejects', conn, if_exists='replace', index=False)
+log.info(f"  Table 'sales_rejects'  : {len(df_rejects)} rows loaded")
 
 # Write aggregated summary tables
 monthly_summary = (df_merged.groupby('month')
@@ -273,7 +292,14 @@ log.info(f"  Rows after clean: {cleaned_count}")
 log.info(f"  Total Revenue   : ${df_merged['revenue'].sum():,.0f}")
 log.info(f"  Top Region      : {region_summary.nlargest(1,'total_revenue')['region'].values[0]}")
 log.info(f"  Top Product     : {df_merged.groupby('product')['revenue'].sum().idxmax()}")
-log.info(f"  Database tables : sales_fact, monthly_summary, region_summary")
-log.info("  Output files    : sales_report.png | sales_analytics.db | pipeline.log")
-log.info("  Status          : SUCCESS")
+log.info(f"  Rows rejected   : {reject_count} ({reject_rate:.1%}, max allowed {MAX_REJECT_RATE:.1%})")
+log.info(f"  Database tables : sales_fact, sales_rejects, monthly_summary, region_summary")
+log.info("  Output files    : sales_report.png | sales_analytics.db | pipeline.log" +
+         (" | rejected_rows.csv" if reject_count else ""))
+status = "SUCCESS_WITH_WARNINGS" if reject_count else "SUCCESS"
+log.info(f"  Status          : {status}")
 log.info("=" * 60)
+
+if reject_rate > MAX_REJECT_RATE:
+    log.error(f"Reject rate {reject_rate:.1%} exceeds MAX_REJECT_RATE {MAX_REJECT_RATE:.1%} — failing run.")
+    sys.exit(1)
