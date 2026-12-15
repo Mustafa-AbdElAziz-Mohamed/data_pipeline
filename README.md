@@ -1,5 +1,7 @@
 # ⚙️ Data Pipeline — Automated ETL for Sales Analytics
 
+[![CI](https://github.com/Mustafa-AbdElAziz-Mohamed/data_pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Mustafa-AbdElAziz-Mohamed/data_pipeline/actions/workflows/ci.yml)
+
 ## What This Project Does
 An automated ETL (Extract, Transform, Load) pipeline that:
 - **Extracts** sales data from multiple sources (CSV + JSON)
