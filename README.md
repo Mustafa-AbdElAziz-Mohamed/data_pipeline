@@ -54,7 +54,7 @@ An automated ETL (Extract, Transform, Load) pipeline that:
 ## How to Run
 
 ```bash
-pip install pandas numpy matplotlib seaborn
+pip install -r requirements.txt
 python pipeline.py
 ```
 
