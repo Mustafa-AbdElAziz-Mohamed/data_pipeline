@@ -8,3 +8,6 @@ venv/
 *.sqlite3
 *.log
 .DS_Store
+
+# Generated pipeline outputs
+rejected_rows.csv
